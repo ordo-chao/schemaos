@@ -148,8 +148,6 @@ function compareTableStructure(model, dbTable) {
         needsRecreate = true;
         isIdentical = false;
       }
-    } else {
-      console.log(`ype match for column "${colName}": ${modelType} (${colDef.type})`);
     }
     
     if (colDef.primaryKey && !dbCol.is_primary_key) {
