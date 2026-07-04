@@ -1,6 +1,6 @@
 {
   "name": "schemaos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Sequelize-native migration tool - automatically generates and applies migrations from your Sequelize models",
   "main": "migration-engine/index.js",
@@ -8,8 +8,8 @@
     "node": ">=18"
   },
   "exports": {
-  ".": "./migration-engine/index.js"
-},
+    ".": "./migration-engine/index.js"
+  },
   "bin": {
     "schemaos": "bin/cli.js"
   },
@@ -21,12 +21,12 @@
     "LICENSE",
     "package.json"
   ],
-"scripts": {
-  "dev": "schemaos dev -- nodemon index.js",
-  "migrate:generate": "schemaos generate",
-  "migrate:apply": "schemaos apply",
-  "migrate:status": "schemaos status"
-},
+  "scripts": {
+    "dev": "schemaos dev -- nodemon index.js",
+    "migrate:generate": "schemaos generate",
+    "migrate:apply": "schemaos apply",
+    "migrate:status": "schemaos status"
+  },
   "keywords": [
     "sequelize",
     "migration",
