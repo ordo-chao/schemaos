@@ -1,0 +1,52 @@
+{
+  "name": "schemaos",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sequelize-native migration tool - automatically generates and applies migrations from your Sequelize models",
+  "main": "migration-engine/index.js",
+  "bin": {
+    "sequelize-migrate": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "migration-engine/",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "sequelize-migrate dev -- nodemon index.js",
+    "start": "node index.js",
+    "migrate:generate": "sequelize-migrate generate",
+    "migrate:apply": "sequelize-migrate apply",
+    "migrate:status": "sequelize-migrate status"
+  },
+  "keywords": [
+    "sequelize",
+    "migration",
+    "database",
+    "postgres",
+    "mysql",
+    "sqlite",
+    "mssql",
+    "orm",
+    "cli"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ordo-chao/sequelize-migration-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ordo-chao/sequelize-migration-engine/issues"
+  },
+  "homepage": "https://github.com/ordo-chao/sequelize-migration-engine#readme",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "sequelize": "^6.32.1",
+    "pg": "^8.20.0",
+    "pg-hstore": "^2.3.4",
+    "dotenv": "^16.3.1"
+  }
+}

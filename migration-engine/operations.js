@@ -1,0 +1,30 @@
+export const OperationTypes = {
+  CREATE_TABLE: 'CREATE_TABLE',
+  DROP_TABLE: 'DROP_TABLE',
+  RENAME_TABLE: 'RENAME_TABLE',
+  ADD_COLUMN: 'ADD_COLUMN',
+  DROP_COLUMN: 'DROP_COLUMN',
+  ALTER_COLUMN_TYPE: 'ALTER_COLUMN_TYPE',
+  ALTER_COLUMN_NULLABLE: 'ALTER_COLUMN_NULLABLE',
+  ALTER_COLUMN_DEFAULT: 'ALTER_COLUMN_DEFAULT',
+  RENAME_COLUMN: 'RENAME_COLUMN',
+  ADD_INDEX: 'ADD_INDEX',
+  DROP_INDEX: 'DROP_INDEX',
+  ADD_FOREIGN_KEY: 'ADD_FOREIGN_KEY',
+  DROP_FOREIGN_KEY: 'DROP_FOREIGN_KEY',
+  CREATE_ENUM: 'CREATE_ENUM',
+  DROP_ENUM: 'DROP_ENUM',
+  ALTER_ENUM_ADD_VALUE: 'ALTER_ENUM_ADD_VALUE',
+  ALTER_ENUM_RENAME_VALUE: 'ALTER_ENUM_RENAME_VALUE'
+};
+
+export function createOperation(type, data) {
+  return {
+    type,
+    ...data
+  };
+}
+
+export function isValidOperation(op) {
+  return op && op.type && Object.values(OperationTypes).includes(op.type);
+}
