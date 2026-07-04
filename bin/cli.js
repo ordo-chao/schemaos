@@ -1,24 +1,32 @@
 #!/usr/bin/env node
-
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { spawn } from 'child_process';
 import { loadConfig } from '../lib/config-loader.js';
 import { getSequelizeInstance } from '../lib/sequelize-loader.js';
 import MigrationEngine from '../migration-engine/index.js';
-import pkg from '../package.json' with { type: 'json' };
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const pkg = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')
+);
 
 console.log(chalk.blue(`
 ╔═══════════════════════════════════════════╗
-║  Sequelize Migration Engine v${pkg.version.padEnd(12)}║
-║  🚀 Native migration for Sequelize       ║
+║  SchemaOS v${pkg.version.padEnd(12)}      ║
+║  Automatic migrations for Sequelize       ║
 ╚═══════════════════════════════════════════╝
 `));
 
 const program = new Command();
 
 program
-  .name('sequelize-migrate')
+  .name('schemaos')
   .description('Sequelize-native migration tool')
   .version(pkg.version);
 

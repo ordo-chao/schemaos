@@ -118,7 +118,7 @@ class MigrationEngine {
       
       if (!silent) {
         console.log(chalk.green(`✓ Migration saved: ${filepath}`));
-        console.log(chalk.gray('\nRun "sequelize-migrate apply" to apply this migration.\n'));
+        console.log(chalk.gray('\nRun "schemaos apply" to apply this migration.\n'));
       }
     } else if (!silent) {
       console.log(chalk.yellow(' Dry run mode - no files written'));
@@ -250,7 +250,7 @@ class MigrationEngine {
       console.log(chalk.green(' Database is up to date'));
     } else {
       console.log(chalk.yellow(` ${changes.length} change(s) pending`));
-      console.log(chalk.gray('   Run "sequelize-migrate generate" to generate migration'));
+      console.log(chalk.gray('   Run "schemaos generate" to generate migration'));
     }
     
     // Check migrations directory
@@ -284,7 +284,7 @@ class MigrationEngine {
       }
     }
     console.log('');
-    console.log(chalk.gray('Run "sequelize-migrate generate" to generate the migration SQL'));
+    console.log(chalk.gray('Run "schemaos generate" to generate the migration SQL'));
   }
 
   // Validate migration files
