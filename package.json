@@ -1,6 +1,6 @@
 {
   "name": "schemaos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "Sequelize-native migration tool - automatically generates and applies migrations from your Sequelize models",
   "main": "migration-engine/index.js",
