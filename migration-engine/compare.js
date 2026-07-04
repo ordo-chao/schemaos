@@ -24,7 +24,6 @@ function compareSchemas(models, dbSchema) {
     return changes;
   }
   
-  console.log(`Comparing ${Object.keys(models).length} models with database...`);
   
   for (const [modelName, model] of Object.entries(models)) {
     const tableName = model.tableName;
@@ -45,17 +44,13 @@ function compareSchemas(models, dbSchema) {
       continue;
     }
     
-    console.log(`Table "${tableName}" exists, checking differences...`);
-    
     const comparison = compareTableStructure(model, dbTable);
     
     if (comparison.isIdentical) {
-      console.log(`Table "${tableName}" is already up to date`);
       continue;
     }
     
     if (comparison.needsRecreate) {
-      console.log(`Table "${tableName}" needs to be recreated`);
       changes.push({
         action: 'DROP_TABLE',
         table: tableName,
@@ -67,7 +62,6 @@ function compareSchemas(models, dbSchema) {
         model: model
       });
     } else {
-      console.log(`Table "${tableName}" has minor differences`);
       changes.push(...comparison.changes);
     }
   }
@@ -78,7 +72,6 @@ function compareSchemas(models, dbSchema) {
     }
     const exists = Object.values(models).some(m => m.tableName === tableName);
     if (!exists && !tableName.startsWith('Sequelize')) {
-      console.log(`Table "${tableName}" exists in DB but not in models`);
       changes.push({
         action: 'DROP_TABLE',
         table: tableName,
@@ -99,7 +92,6 @@ function compareTableStructure(model, dbTable) {
   const changes = [];
   let isIdentical = true;
   
-  console.log(`\nDetailed comparison for table: ${model.tableName}`);
   
   const renamedColumns = detectRenamedColumns(modelColumns, dbColumns);
   for (const [dbName, modelName] of Object.entries(renamedColumns)) {
@@ -136,53 +128,38 @@ function compareTableStructure(model, dbTable) {
     if (modelType !== dbType) {
       const isModelEnum = colDef.values && colDef.values.length > 0;
       const isDbEnum = dbCol.isEnum || dbType.includes('enum') || dbCol.type.includes('ENUM');
-      
-      console.log(`       Type mismatch for column "${colName}":`);
-      console.log(`       Model type: ${modelType} (${colDef.type})`);
-      console.log(`       DB type: ${dbType} (${dbCol.type})`);
-      console.log(`       Is model enum: ${isModelEnum}`);
-      console.log(`       Is DB enum: ${isDbEnum}`);
+    
       
       if (isModelEnum && isDbEnum) {
         const modelEnumValues = Array.isArray(colDef.values) ? colDef.values : [];
         const dbEnumValues = Array.isArray(dbCol.enumValues) ? dbCol.enumValues : [];
         
-        console.log(`       Model enum values: [${modelEnumValues.join(', ') || 'empty'}]`);
-        console.log(`       DB enum values: [${dbEnumValues.join(', ') || 'empty'}]`);
         
         if (arraysEqual(modelEnumValues, dbEnumValues)) {
-          console.log(`        Enum values match - treating as equivalent`);
         } else {
-          console.log(`        Enum values differ - table needs recreation`);
-          console.log(`          Model: ${modelEnumValues.length} values, DB: ${dbEnumValues.length} values`);
           needsRecreate = true;
           isIdentical = false;
         }
       } else if (isModelEnum || isDbEnum) {
-        console.log(`        One is enum, other is not - table needs recreation`);
         needsRecreate = true;
         isIdentical = false;
       } else if (areTypesEquivalent(modelType, dbType)) {
-        console.log(`        Types are equivalent - treating as match`);
       } else {
-        console.log(`        Types are different - table needs recreation`);
         needsRecreate = true;
         isIdentical = false;
       }
     } else {
-      console.log(`    Type match for column "${colName}": ${modelType} (${colDef.type})`);
+      console.log(`ype match for column "${colName}": ${modelType} (${colDef.type})`);
     }
     
     if (colDef.primaryKey && !dbCol.is_primary_key) {
-      console.log(`    Primary key mismatch for column "${colName}":`);
-      console.log(`       Model: ${colDef.primaryKey}, DB: ${dbCol.is_primary_key}`);
+      console.log(`rimary key mismatch for column "${colName}":`);
+      console.log(`  Model: ${colDef.primaryKey}, DB: ${dbCol.is_primary_key}`);
       needsRecreate = true;
       isIdentical = false;
     }
     
     if (!colDef.primaryKey && colDef.allowNull !== dbCol.allowNull) {
-      console.log(`     Nullable mismatch for column "${colName}":`);
-      console.log(`       Model: ${colDef.allowNull}, DB: ${dbCol.allowNull}`);
       isIdentical = false;
       changes.push({
         action: 'ALTER_NULLABLE',
@@ -200,9 +177,6 @@ function compareTableStructure(model, dbTable) {
       if (modelDefault === null && dbDefault === null) {
         // Both null - no change
       } else if (modelDefault === null || dbDefault === null) {
-        console.log(`      Default value mismatch for column "${colName}":`);
-        console.log(`       Model: ${modelDefault || 'null'}`);
-        console.log(`       DB: ${dbDefault || 'null'}`);
         isIdentical = false;
         changes.push({
           action: 'ALTER_DEFAULT',
@@ -211,9 +185,6 @@ function compareTableStructure(model, dbTable) {
           oldDefault: dbCol.defaultValue
         });
       } else if (modelDefault !== dbDefault) {
-        console.log(`      Default value mismatch for column "${colName}":`);
-        console.log(`       Model: ${modelDefault}`);
-        console.log(`       DB: ${dbDefault}`);
         isIdentical = false;
         changes.push({
           action: 'ALTER_DEFAULT',
@@ -254,7 +225,6 @@ function compareTableStructure(model, dbTable) {
     });
     
     if (!exists) {
-      console.log(`    Index missing in DB: ${idx.name || idx.fields.join('_')} (unique: ${idx.unique})`);
       isIdentical = false;
       changes.push({
         action: 'ADD_INDEX',
@@ -285,9 +255,7 @@ function compareTableStructure(model, dbTable) {
       });
     }
   }
-  
-  console.log(`     Final result: isIdentical=${isIdentical}, needsRecreate=${needsRecreate}`);
-  console.log(`     Changes: ${changes.length}`);
+
   
   return {
     isIdentical,

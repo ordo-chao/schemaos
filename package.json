@@ -1,52 +1,63 @@
 {
   "name": "schemaos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Sequelize-native migration tool - automatically generates and applies migrations from your Sequelize models",
   "main": "migration-engine/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./migration-engine/index.js"
+  },
   "bin": {
-    "sequelize-migrate": "./bin/cli.js"
+    "schemaos": "bin/cli.js"
   },
   "files": [
     "bin/",
     "lib/",
     "migration-engine/",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "package.json"
   ],
   "scripts": {
-    "dev": "sequelize-migrate dev -- nodemon index.js",
-    "start": "node index.js",
-    "migrate:generate": "sequelize-migrate generate",
-    "migrate:apply": "sequelize-migrate apply",
-    "migrate:status": "sequelize-migrate status"
+    "dev": "schemaos dev -- nodemon index.js",
+    "migrate:generate": "schemaos generate",
+    "migrate:apply": "schemaos apply",
+    "migrate:status": "schemaos status"
   },
   "keywords": [
     "sequelize",
     "migration",
-    "database",
-    "postgres",
+    "migrations",
+    "postgresql",
     "mysql",
     "sqlite",
+    "mariadb",
     "mssql",
     "orm",
+    "database",
+    "schema",
+    "schema-diff",
     "cli"
   ],
-  "author": "Your Name <your.email@example.com>",
+  "author": "Your Name Ordo Chao",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ordo-chao/sequelize-migration-engine.git"
+    "url": "git+https://github.com/ordo-chao/schemaos.git"
   },
   "bugs": {
-    "url": "https://github.com/ordo-chao/sequelize-migration-engine/issues"
+    "url": "https://github.com/ordo-chao/schemaos/issues"
   },
-  "homepage": "https://github.com/ordo-chao/sequelize-migration-engine#readme",
+  "homepage": "https://github.com/ordo-chao/schemaos",
   "dependencies": {
     "chalk": "^4.1.2",
     "commander": "^11.1.0",
-    "sequelize": "^6.32.1",
-    "pg": "^8.20.0",
-    "pg-hstore": "^2.3.4",
     "dotenv": "^16.3.1"
+  },
+  "peerDependencies": {
+    "sequelize": "^6.0.0 || ^7.0.0"
   }
 }

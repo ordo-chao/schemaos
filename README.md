@@ -13,5 +13,24 @@ A native migration tool for Sequelize that generates migrations directly from yo
 
 ## Installation
 
-```bash
-npm install -g sequelize-migration-engine
+npm install -D schemaos
+
+## Initialize
+
+schemaos init
+
+## Generate migration
+
+schemaos generate
+
+## Apply migration
+
+schemaos apply
+
+## Development
+
+schemaos dev -- npm run dev
+
+## Status
+
+schemaos status

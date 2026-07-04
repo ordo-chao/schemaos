@@ -7,11 +7,8 @@ async function loadDatabaseSchema(sequelize) {
   const tables = await getTables(sequelize);
   
   if (tables.length === 0) {
-    console.log('  ℹ️  No tables found in database');
     return schema;
   }
-  
-  console.log(`  📊 Found ${tables.length} table(s): ${tables.join(', ')}`);
   
   for (const table of tables) {
     const columns = await getColumns(sequelize, table);
@@ -69,11 +66,6 @@ async function getColumns(sequelize, table) {
     replacements: { table }
   });
   
-  // Debug: Log raw results for games table
-  if (table === 'games') {
-    console.log('  🔍 Raw enum data for games table:');
-    console.dir(results, { depth: null });
-  }
   
   const columns = {};
   for (const col of results) {
@@ -96,14 +88,6 @@ async function getColumns(sequelize, table) {
           .map(v => v.trim())  // Trim whitespace
           .filter(Boolean);    // Remove empty strings
       }
-    }
-    
-    // Debug: Log what we parsed
-    if (isEnum) {
-      console.log(`    📝 Enum column "${col.column_name}":`);
-      console.log(`       Raw value: ${col.enum_values}`);
-      console.log(`       Parsed array: [${enumValues.join(', ') || 'empty'}]`);
-      console.log(`       Array length: ${enumValues.length}`);
     }
     
     // Get primary key info

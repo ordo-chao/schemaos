@@ -15,14 +15,12 @@ function loadModels(sequelize) {
   
   for (const [name, model] of Object.entries(sequelize.models)) {
     try {
-      console.log(`   Processing model: ${name}`);
       
       // Normalize the model - this handles all Sequelize-specific details
       const normalized = normalizeModel(model);
       
       models[name] = normalized;
       
-      console.log(`   Model ${name} loaded successfully (${Object.keys(normalized.columns).length} columns)`);
     } catch (error) {
       console.error(`   Error loading model ${name}:`, error.message);
       console.error('  Stack:', error.stack);
