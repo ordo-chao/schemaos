@@ -307,7 +307,6 @@ class MigrationEngine {
       return;
     }
     
-    console.log(` Found ${files.length} migration(s)\n`);
     
     let valid = true;
     for (const file of files) {

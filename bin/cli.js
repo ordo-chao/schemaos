@@ -16,11 +16,19 @@ const pkg = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')
 );
 
+const BOX_WIDTH = 43;
+
+function center(text, width) {
+  const left = Math.floor((width - text.length) / 2);
+  const right = width - text.length - left;
+  return ' '.repeat(left) + text + ' '.repeat(right);
+}
+
 console.log(chalk.blue(`
-╔═══════════════════════════════════════════╗
-║  SchemaOS v${pkg.version.padEnd(12)}      ║
-║  Automatic migrations for Sequelize       ║
-╚═══════════════════════════════════════════╝
+╔${'═'.repeat(BOX_WIDTH)}╗
+║${center(`SchemaOS v${pkg.version}`, BOX_WIDTH)}║
+║${center('Automatic migrations for Sequelize', BOX_WIDTH)}║
+╚${'═'.repeat(BOX_WIDTH)}╝
 `));
 
 const program = new Command();
